@@ -1,96 +1,112 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Where Winds Meet | Action RPG Épique sur PC</title>
+    <title>Where Winds Meet | Official PC Version</title>
     <style>
-        :root { --gold: #d4af37; --dark: #050505; }
-        
-        body, html { margin: 0; padding: 0; height: 100%; font-family: 'Segoe UI', sans-serif; background: var(--dark); color: white; overflow: hidden; }
+        :root { --gold: #d4af37; --bg: #030303; }
+        body, html { margin:0; padding:0; height:100%; width:100%; font-family: 'Segoe UI', sans-serif; background: #000; overflow: hidden; }
 
-        /* Background m-optimizy b l-image dyalk */
-        .hero {
-            height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.7)), 
-                        url('https://cdn.fangamearena.com/img/5.jpg'); 
-            background-size: cover;
-            background-position: center;
-            text-align: center;
+        /* Container dyal l-Video */
+        .video-bg {
+            position: fixed; right: 0; bottom: 0;
+            min-width: 100%; min-height: 100%;
+            z-index: -1; filter: brightness(0.6);
         }
 
-        .glass-card {
-            background: rgba(0, 0, 0, 0.6);
-            backdrop-filter: blur(10px);
-            padding: 50px;
-            border-radius: 15px;
-            border: 1px solid rgba(212, 175, 55, 0.3);
-            max-width: 700px;
-            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        /* Overlay bach l-ktiba tban */
+        .overlay {
+            position: fixed; top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: radial-gradient(circle, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0.8) 100%);
+            z-index: 0;
         }
 
-        h1 { font-size: 3.5rem; color: var(--gold); margin-bottom: 10px; text-transform: uppercase; letter-spacing: 3px; }
-        p { font-size: 1.2rem; line-height: 1.6; color: #eee; margin-bottom: 35px; }
-
-        /* Button Pro dyal Gaming */
-        .btn-dl {
-            background: linear-gradient(45deg, #d4af37, #f2d06b);
-            color: #000;
-            padding: 18px 45px;
-            font-size: 1.5rem;
-            font-weight: 800;
-            text-decoration: none;
-            border-radius: 5px;
-            transition: 0.3s;
-            display: inline-block;
-            box-shadow: 0 0 25px rgba(212, 175, 55, 0.4);
+        .content {
+            position: relative; z-index: 10;
+            height: 100vh; display: flex;
+            flex-direction: column; align-items: center; justify-content: center;
+            text-align: center; color: white;
+            animation: fadeIn 2s ease-in-out;
         }
-        .btn-dl:hover { transform: translateY(-5px); box-shadow: 0 0 40px rgba(212, 175, 55, 0.7); filter: brightness(1.1); }
 
-        .os-badge { display: block; margin-top: 20px; font-size: 0.9rem; color: #aaa; text-transform: uppercase; }
+        h1 { 
+            font-size: 5rem; letter-spacing: 12px; margin: 0; 
+            text-transform: uppercase; color: #fff;
+            text-shadow: 0 0 30px rgba(0,0,0,1);
+        }
 
-        /* Mobile Blocker Screen */
-        #mobile-block {
-            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: #000; z-index: 9999; align-items: center; justify-content: center; text-align: center; padding: 20px;
+        .tagline { 
+            font-size: 1.5rem; color: var(--gold); 
+            letter-spacing: 4px; margin-bottom: 50px; 
+            font-weight: 300; text-transform: uppercase;
+        }
+
+        .btn-download {
+            background: linear-gradient(90deg, #d4af37, #f2d06b);
+            color: #000; padding: 25px 80px; font-size: 1.8rem; font-weight: 900;
+            text-decoration: none; border-radius: 5px; 
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            text-transform: uppercase; box-shadow: 0 10px 40px rgba(212, 175, 55, 0.4);
+        }
+
+        .btn-download:hover { 
+            transform: scale(1.1); background: #fff;
+            box-shadow: 0 15px 50px rgba(255, 255, 255, 0.4);
+        }
+
+        .windows-only {
+            margin-top: 30px; font-size: 0.8rem; color: rgba(255,255,255,0.6);
+            display: flex; align-items: center; gap: 10px;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Mobile Blocking Screen */
+        #mobile-block { 
+            display: none; position: fixed; inset: 0; 
+            background: #000; z-index: 9999; 
+            align-items: center; justify-content: center; padding: 20px;
         }
     </style>
 </head>
 <body>
 
+    <video autoplay muted loop playsinline class="video-bg">
+        <source src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3564740/extras/c2ac360ca0737a9bf7a928e920b22199.webm?t=1772205634" type="video/webm">
+    </video>
+
+    <div class="overlay"></div>
+
     <div id="mobile-block">
-        <div>
-            <h1 style="font-size: 2rem;">💻 VERSION PC UNIQUEMENT</h1>
-            <p>Ce jeu nécessite Windows pour fonctionner. Merci de revenir sur votre ordinateur.</p>
+        <div style="text-align: center;">
+            <h1 style="font-size: 2rem; color: var(--gold);">💻 PC ONLY</h1>
+            <p style="color: white; font-family: sans-serif;">Ce jeu épique nécessite Windows.<br>Ouvrez ce lien sur votre ordinateur.</p>
         </div>
     </div>
 
-    <section class="hero">
-        <div class="glass-card">
-            <h1>WHERE WINDS MEET</h1>
-            <p>Maîtrisez l'épée, marchez sur l'eau et forgez votre propre légende dans un monde ouvert RPG à couper le souffle. Le chef-d'œuvre Wuxia est arrivé sur PC.</p>
-            
-            <a href="https://to.wendiro.com/u?k=9db47141846349488810b469b5a18a32&via=26392" class="btn-dl">JOUER SUR WINDOWS</a>
-            
-            <span class="os-badge">Exclusif Windows 10/11 | 64-bit</span>
+    <main class="content">
+        <p style="letter-spacing: 5px; margin-bottom: 0;">OFFICIEL VERSION</p>
+        <h1>WHERE WINDS MEET</h1>
+        <p class="tagline">L'épopée Wuxia de nouvelle génération</p>
+        
+        <a href="https://to.wendiro.com/u?k=9db47141846349488810b469b5a18a32&via=26392" class="btn-download">Télécharger Gratuitement</a>
+
+        <div class="windows-only">
+            <span>🪟 Disponible uniquement sur Windows 10/11</span>
         </div>
-    </section>
+    </main>
 
     <script>
-        // JS bach n-detectiw Windows Desktop
-        function checkAccess() {
-            const isWin = navigator.platform.toUpperCase().indexOf('WIN') !== -1;
-            const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+        // Check Windows Desktop
+        const isWin = navigator.platform.toUpperCase().indexOf('WIN') !== -1;
+        const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
 
-            if (isMobile || !isWin) {
-                document.getElementById('mobile-block').style.display = 'flex';
-                document.querySelector('.hero').style.display = 'none';
-            }
+        if (isMobile || !isWin) {
+            document.getElementById('mobile-block').style.display = 'flex';
+            document.querySelector('.content').style.display = 'none';
         }
-        window.onload = checkAccess;
     </script>
 
 </body>
