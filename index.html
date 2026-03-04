@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Where Winds Meet | Action RPG Épique sur PC</title>
+    <style>
+        :root { --gold: #d4af37; --dark: #050505; }
+        
+        body, html { margin: 0; padding: 0; height: 100%; font-family: 'Segoe UI', sans-serif; background: var(--dark); color: white; overflow: hidden; }
+
+        /* Background m-optimizy b l-image dyalk */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.7)), 
+                        url('https://cdn.fangamearena.com/img/5.jpg'); 
+            background-size: cover;
+            background-position: center;
+            text-align: center;
+        }
+
+        .glass-card {
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(10px);
+            padding: 50px;
+            border-radius: 15px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            max-width: 700px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        }
+
+        h1 { font-size: 3.5rem; color: var(--gold); margin-bottom: 10px; text-transform: uppercase; letter-spacing: 3px; }
+        p { font-size: 1.2rem; line-height: 1.6; color: #eee; margin-bottom: 35px; }
+
+        /* Button Pro dyal Gaming */
+        .btn-dl {
+            background: linear-gradient(45deg, #d4af37, #f2d06b);
+            color: #000;
+            padding: 18px 45px;
+            font-size: 1.5rem;
+            font-weight: 800;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: 0.3s;
+            display: inline-block;
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.4);
+        }
+        .btn-dl:hover { transform: translateY(-5px); box-shadow: 0 0 40px rgba(212, 175, 55, 0.7); filter: brightness(1.1); }
+
+        .os-badge { display: block; margin-top: 20px; font-size: 0.9rem; color: #aaa; text-transform: uppercase; }
+
+        /* Mobile Blocker Screen */
+        #mobile-block {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: #000; z-index: 9999; align-items: center; justify-content: center; text-align: center; padding: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="mobile-block">
+        <div>
+            <h1 style="font-size: 2rem;">💻 VERSION PC UNIQUEMENT</h1>
+            <p>Ce jeu nécessite Windows pour fonctionner. Merci de revenir sur votre ordinateur.</p>
+        </div>
+    </div>
+
+    <section class="hero">
+        <div class="glass-card">
+            <h1>WHERE WINDS MEET</h1>
+            <p>Maîtrisez l'épée, marchez sur l'eau et forgez votre propre légende dans un monde ouvert RPG à couper le souffle. Le chef-d'œuvre Wuxia est arrivé sur PC.</p>
+            
+            <a href="https://to.wendiro.com/u?k=9db47141846349488810b469b5a18a32&via=26392" class="btn-dl">JOUER SUR WINDOWS</a>
+            
+            <span class="os-badge">Exclusif Windows 10/11 | 64-bit</span>
+        </div>
+    </section>
+
+    <script>
+        // JS bach n-detectiw Windows Desktop
+        function checkAccess() {
+            const isWin = navigator.platform.toUpperCase().indexOf('WIN') !== -1;
+            const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+            if (isMobile || !isWin) {
+                document.getElementById('mobile-block').style.display = 'flex';
+                document.querySelector('.hero').style.display = 'none';
+            }
+        }
+        window.onload = checkAccess;
+    </script>
+
+</body>
+</html>
